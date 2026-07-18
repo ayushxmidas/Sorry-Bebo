@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry ❤️</title>
+    <!-- Premium Romantic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti CDN for the Yes Screen -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090514 0%, #1a0b2e 40%, #2d0b25 80%, #090514 100%);
+            --pink-glow: rgba(255, 105, 180, 0.15);
+            --purple-glow: rgba(147, 51, 234, 0.2);
+            --glass-bg: rgba(20, 10, 30, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #f4dadb;
+            --accent-pink: #ff65a3;
+            --accent-purple: #a855f7;
+            --accent-red: #ff4b72;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 18s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: var(--text-primary);
+        }
+
+        /* Animated Soft Background */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Canvas Elements Layering */
+        #emojiCanvas, #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        #emojiCanvas {
+            filter: blur(2px);
+            opacity: 0.45;
+        }
+
+        #particleCanvas {
+            filter: drop-shadow(0 0 8px var(--accent-pink));
+            opacity: 0.7;
+        }
+
+        /* Global Layout Container */
+        .container {
+            width: 100%;
+            max-width: 540px;
+            padding: 24px;
+            z-index: 10;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Premium Glassmorphism Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 48px 36px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                        0 0 40px var(--pink-glow);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: scale(0.92) translateY(20px);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* Typography & Animations */
+        .heart-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px var(--accent-red));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.2); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.2); }
+            70% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #ffffff, #ffe4e6, var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 101, 163, 0.2);
+        }
+
+        .subheading {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* Interactive Action Elements */
+        .btn-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 44px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-pink) 100%);
+            color: white;
+            position: relative;
+            z-index: 5;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(255, 75, 114, 0.4), 0 0 20px rgba(255, 101, 163, 0.3);
+        }
+
+        .btn-yes:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: absolute;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 100;
+        }
+
+        /* Letter View Styling */
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            text-align: left;
+            margin-bottom: 24px;
+            white-space: pre-line;
+        }
+
+        .letter-highlight {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--accent-pink);
+            display: block;
+            margin-bottom: 12px;
+            text-shadow: 0 0 15px rgba(255, 101, 163, 0.3);
+        }
+
+        .letter-footer {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 32px;
+            color: #ffffff;
+            display: block;
+            text-align: center;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 36px 20px;
+                border-radius: 24px;
+            }
+            h1 { font-size: 1.65rem; }
+            .subheading { font-size: 1.1rem; margin-bottom: 30px; }
+            .btn { padding: 14px 36px; font-size: 1rem; }
+            .letter-text { font-size: 1rem; line-height: 1.7; }
+            .letter-highlight { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Motion Canvases -->
+    <canvas id="emojiCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="container">
+        <!-- Main Interactive Proposal Screen -->
+        <div class="glass-card" id="apologyCard">
+            <div class="heart-icon">❤️</div>
+            <h1>Baby I'm So Sorry,<br>I Didn't Mean That ❤️</h1>
+            <p class="subheading">Forgive Me? 🥺</p>
+            
+            <div class="btn-wrapper" id="btnWrapper">
+                <button class="btn btn-yes" id="yesBtn">YES ❤️</button>
+                <button class="btn btn-no" id="noBtn">NO 💔</button>
+            </div>
+        </div>
+
+        <!-- Success Forgiveness Screen -->
+        <div class="glass-card hidden" id="successCard">
+            <div class="letter-text">
+                <span class="letter-highlight">My Baby ❤️</span>
+                I know you believe me, but I also know that I still hurt your feelings, and I'm truly sorry for that.
+
+                I love you more than words can ever express, and I will keep loving you for eternity.
+
+                Please remove those painful thoughts from your heart and trust that I never wanted to make you feel this way.
+
+                You mean everything to me, and I promise to cherish your heart with all my love.
+
+                I love you... forever and always. ❤️♾️
+                
+                <span class="letter-footer">I hope you can forgive me. 🥺❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Canvas Animations (Crying Emojis & Floating Hearts) ---
+        const emojiCanvas = document.getElementById('emojiCanvas');
+        const ctxEmoji = emojiCanvas.getContext('2d');
+        const particleCanvas = document.getElementById('particleCanvas');
+        const ctxParticle = particleCanvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        function resizeCanvases() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            emojiCanvas.width = width;
+            emojiCanvas.height = height;
+            particleCanvas.width = width;
+            particleCanvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvases);
+        resizeCanvases();
+
+        // Crying Emoji Entity Object
+        class CryingEmoji {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height; // initial random distribution
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = -50;
+                this.size = Math.random() * 20 + 16; // Random sizes
+                this.speed = Math.random() * 1.2 + 0.6; // Slow emotional drift
+                this.opacity = Math.random() * 0.4 + 0.3;
+            }
+            update() {
+                this.y += this.speed;
+                if (this.y > height + 40) this.reset();
+            }
+            draw() {
+                ctxEmoji.save();
+                ctxEmoji.globalAlpha = this.opacity;
+                ctxEmoji.font = `${this.size}px Arial`;
+                ctxEmoji.fillText('😭', this.x, this.y);
+                ctxEmoji.restore();
+            }
+        }
+
+        // Glowing Heart Particle Object
+        class GlowingHeart {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height;
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + 20;
+                this.size = Math.random() * 12 + 8;
+                this.speedY = -(Math.random() * 0.8 + 0.4);
+                this.speedX = Math.sin(Math.random() * Math.PI) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.fadeSpeed = 0.002;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) this.reset();
+            }
+            draw() {
+                ctxParticle.save();
+                ctxParticle.globalAlpha = this.opacity;
+                ctxParticle.fillStyle = '#ff65a3';
+                ctxParticle.beginPath();
+                // Vector paths for clean romantic heart rendering
+                const topY = this.y - this.size / 2;
+                ctxParticle.moveTo(this.x, this.y);
+                ctxParticle.bezierCurveTo(this.x - this.size, topY, this.x - this.size / 2, this.y - this.size, this.x, topY);
+                ctxParticle.bezierCurveTo(this.x + this.size / 2, this.y - this.size, this.x + this.size, topY, this.x, this.y);
+                ctxParticle.fill();
+                ctxParticle.restore();
+            }
+        }
+
+        const emojis = Array.from({ length: 28 }, () => new CryingEmoji());
+        const hearts = Array.from({ length: 22 }, () => new GlowingHeart());
+
+        function loop() {
+            ctxEmoji.clearRect(0, 0, width, height);
+            ctxParticle.clearRect(0, 0, width, height);
+
+            emojis.forEach(e => { e.update(); e.draw(); });
+            hearts.forEach(h => { h.update(); h.draw(); });
+
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+
+        // --- Runaway NO Button Logic ---
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const btnWrapper = document.getElementById('btnWrapper');
+
+        // Initial alignment positioning dynamically computed
+        function initNoButton() {
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${yesBtn.offsetLeft + yesBtn.offsetWidth + 20}px`;
+            noBtn.style.top = `${yesBtn.offsetTop}px`;
+        }
+        setTimeout(initNoButton, 100);
+
+        function escapeTrigger() {
+            const padding = 60;
+            // Generate constraints to keep it comfortably within the viewport bounds
+            const minX = padding;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const minY = padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const targetX = Math.random() * (maxX - minX) + minX;
+            const targetY = Math.random() * (maxY - minY) + minY;
+
+            // Compute global system absolute positions independent of local component tree structures
+            const rect = noBtn.getBoundingClientRect();
+            const currentGlobalX = rect.left + window.scrollX;
+            const currentGlobalY = rect.top + window.scrollY;
+
+            // Detach to screen layer to move freely absolute everywhere
+            document.body.appendChild(noBtn);
+            noBtn.style.left = `${currentGlobalX}px`;
+            noBtn.style.top = `${currentGlobalY}px`;
+
+            // Trigger reflow validation step for smooth animation transitions
+            noBtn.offsetHeight; 
+
+            // Assign destination spatial properties with playful micro-rotations
+            const randomRotation = Math.random() * 30 - 15;
+            noBtn.style.left = `${targetX}px`;
+            noBtn.style.top = `${targetY}px`;
+            noBtn.style.transform = `rotate(${randomRotation}deg) scale(0.95)`;
+        }
+
+        // Mouse proximity listener algorithm
+        document.addEventListener('mousemove', (e) => {
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            // Proximity detection bubble threshold
+            const distance = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
+            if (distance < 95) {
+                escapeTrigger();
+            }
+        });
+
+        // Mobile touch safe validation triggers
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            escapeTrigger();
+        });
+
+
+        // --- Success Transition Logic ---
+        const apologyCard = document.getElementById('apologyCard');
+        const successCard = document.getElementById('successCard');
+
+        yesBtn.addEventListener('click', () => {
+            // Smoothly remove interactive escaping elements
+            noBtn.remove();
+            
+            // Fade out the entry state presentation card view layer
+            apologyCard.classList.add('hidden');
+            
+            // Execute Premium Multi-Burst Romantic Confetti Canvas Streams
+            const duration = 4 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: ['#ff65a3', '#ff4b72', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: ['#ff65a3', '#ff4b72', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Reveal the curated modern glass text layout card frame
+            setTimeout(() => {
+                successCard.classList.remove('hidden');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
